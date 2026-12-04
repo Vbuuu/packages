@@ -6,13 +6,13 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "nu_plugin_port_extension";
-  version = "0.112.2";
+  version = "0.116.0";
 
   src = fetchFromGitHub {
     owner = "fmotalleb";
     repo = pname;
     rev = "v${version}";
-    hash = "sha256-Q5oaRuZ3fFtIoyY+HPGujm/bqU+udjK5lb4HfMlFrnA=";
+    hash = "sha256-MIFfkhzvKkMiX1OecJozGkk9oBWchMyE8bmuUhEnIMk=";
   };
 
   cargoLock = {

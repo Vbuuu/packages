@@ -1,19 +1,24 @@
 {
   rustPlatform,
   fetchFromGitHub,
+  pkg-config,
+  zstd,
   lib,
   ...
 }:
 rustPlatform.buildRustPackage rec {
   pname = "nu_plugin_parquet";
-  version = "0.112.2";
+  version = "0.26.0";
 
   src = fetchFromGitHub {
     owner = "fdncred";
     repo = "nu_plugin_parquet";
-    rev = "v0.22.0";
-    hash = "sha256-TFzYa4jMy664rW+FRKYAcKo+niJg0IcEEyinGrpXbBg=";
+    rev = "v${version}";
+    hash = "sha256-HHK0AkQ5U9TTofwYiKU393Ph3ATCahDL8Z9RX0lrdO4=";
   };
+
+  nativeBuildInputs = [ pkg-config ];
+  buildInputs = [ zstd ];
 
   cargoLock = {
     lockFile = src + "/Cargo.lock";

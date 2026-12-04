@@ -13,11 +13,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "cheat-engine";
-  version = "7.7.1";
+  version = "7.7.3";
 
   src = fetchurl {
-    url = "https://cheatengine.org/download/CheatEngineLinux771.zip";
-    hash = "sha256-D7DZBDroVqzeA7W4caLzYn689nSurNBF+G1W2RoH8Xc=";
+    url = "https://cheatengine.org/download/CheatEngineLinux773.zip";
+    hash = "sha256-Vcri6FMgDB9j5G8LSpaBc/ji8QUtWMqx/P/i/AgKM+4=";
   };
 
   sourceRoot = ".";

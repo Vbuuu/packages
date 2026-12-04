@@ -12,21 +12,20 @@
 }:
 rustPlatform.buildRustPackage rec {
   pname = "viewskater";
-  version = "0.3.1";
+  version = "0.4.0";
 
   src = fetchFromGitHub {
     owner = "ggand0";
     repo = "viewskater";
     rev = version;
-    hash = "sha256-sb7V9C+9jtxox6scK7lp6/SJgTQ6hJ2WJqofq2KYE4c=";
+    hash = "sha256-hRq5r77NVHlGr3h5Jj4v4ux6H2vFxoqBvsnMPPsNlQY=";
   };
 
   cargoLock = {
     lockFile = src + "/Cargo.lock";
     outputHashes = {
-      "dpi-0.1.1" = "sha256-hPFiNxKX2AoHs2EX2B8Rdh+B3YO0kA4iXGa2fY91648=";
-      "iced-0.13.5" = "sha256-KTGFk7mQaO74CQb3Kl7BBqphVnsjDOkEbM6u1d1p5Fo=";
-      "iced_aw-0.11.0" = "sha256-oI776slfuECNIzZ+Mb5faIPjpKSG7nYd3oIjwjBzn5I=";
+      "dpi-0.1.1" = "sha256-VYSc2BSeTqjU81F+3teqAesv5fbTNnvyj0Ts121nwio=";
+      "egui-winit-0.31.1" = "sha256-vm/NLKnVmOrmsM1PhLr7Cs4pIW3OwZQSsmmqCuXLQXY=";
     };
   };
 
@@ -54,6 +53,10 @@ rustPlatform.buildRustPackage rec {
       ];
     })
   ];
+
+  postInstall = ''
+    mv $out/bin/viewskater-egui $out/bin/viewskater
+  '';
 
   postFixup = ''
     wrapProgram $out/bin/viewskater \

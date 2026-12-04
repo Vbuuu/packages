@@ -8,18 +8,19 @@
   openssl,
   vulkan-loader,
   wayland,
+  fontconfig,
   lib,
   ...
 }:
 rustPlatform.buildRustPackage rec {
   pname = "nu_plugin_to_gui";
-  version = "0.112.2";
+  version = "0.116.1";
 
   src = fetchFromGitHub {
     owner = "fdncred";
     repo = "nu_plugin_to_gui";
-    rev = "b6d7894d15a175cc0ba9f4f6c87cd59f15586694";
-    hash = "sha256-rx1E07fI4xX1Mj+FJ3FRqCsV/RTRg1Na5MmnF4xgT7c=";
+    rev = "8964ce5add702d368ce8051e194ffa4bac43cd82";
+    hash = "sha256-FVCtABVI/OzjcLqNFUquDnS6ebiOsrleAP5jEuHEJB8=";
   };
 
   nativeBuildInputs = [
@@ -30,6 +31,7 @@ rustPlatform.buildRustPackage rec {
   ];
 
   buildInputs = [
+    fontconfig
     openssl
     libxkbcommon
     libxcb
@@ -48,7 +50,7 @@ rustPlatform.buildRustPackage rec {
   cargoLock = {
     lockFile = src + "/Cargo.lock";
     outputHashes = {
-      "nu-color-config-0.112.3" = "sha256-5E0vPTpr37nBgDDXyAexHZMyqFNu57DJgOCQKB9pttY=";
+      "nu-color-config-0.116.2" = "sha256-nAh45n2NLZmOkIsGTk9KybpAMBgCaWoMpoi0A2iickg=";
     };
   };
 
