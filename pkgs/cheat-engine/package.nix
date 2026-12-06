@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
     stdenv.cc.cc.lib
   ];
 
+  appendRunpaths = [ "${lib.getLib libGL}/lib" ];
+
   dontBuild = true;
   dontWrapQtApps = true;
 
